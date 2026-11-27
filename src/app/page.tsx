@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <>
       {/* Hero: fills the first screen; its background stays fixed while the page scrolls over it */}
-      <section id="home" className="hero-clip on-dark relative flex min-h-[calc(100svh-84px)] bg-[linear-gradient(180deg,var(--darkteal),var(--bg))] text-head">
+      <section id="home" className="hero-clip on-dark relative flex min-h-[calc(100svh/var(--zoom)-84px)] xl:min-h-[calc(100svh/var(--zoom)-73px)] bg-[linear-gradient(180deg,var(--darkteal),var(--bg))] text-head">
         <div className="hero-fixed" aria-hidden="true">
           <Parallax className="absolute -inset-6 lg:left-[28%] lg:[mask-image:linear-gradient(to_right,transparent,black_26%)]">
             <Lattice className="size-full" />
