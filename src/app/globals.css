@@ -47,7 +47,8 @@
   --text-5xl: 3.6rem;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+:root { --zoom: 0.9; }
+html { zoom: var(--zoom); scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { background: var(--bg); color: var(--ink); overflow-x: clip; }
 h1, h2, h3 { color: var(--head); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
 :focus-visible { outline: 3px solid var(--powder); outline-offset: 2px; }
