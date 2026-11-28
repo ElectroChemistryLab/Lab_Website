@@ -38,13 +38,17 @@ export const lab = {
   aboutTitle: "About us",
   about:
     "Operating under the Department of Chemistry at NED University of Engineering & Technology, the MMSE Lab bridges fundamental electrochemical research with real-world industrial and environmental solutions.",
-  // Looping lab video for About us (muted). Poster is shown before it plays.
+  // About us picture: none for now (text-only layout).
+  // To add one, set aboutImage to { src: "/images/your-photo.jpg", alt: "...", caption: "..." }.
+  aboutImage: undefined as { src: string; alt: string; caption: string } | undefined,
+  // Lab video (not shown on the page at the moment).
   video: { src: "/media/lab-stirring.mp4", poster: "/media/lab-stirring.jpg", caption: "Membrane synthesis in the MMSE Lab, NED University" },
   story: {
     title: "Our R&D laboratory",
     paragraphs: [
-      "Our state-of-the-art R&D laboratory is fully equipped to support the seamless development and production of advanced membranes. Built on patented, innovative polymer technology, our membranes are engineered for cost-effectiveness, versatility and superior performance.",
-      "By advancing membrane technology we enable sustainable environmental practices and provide solutions across the water–energy value chain, serving both developing and industrialised nations. This setup lets us give strong technical support to customers, bridging innovation with application.",
+      "Our state-of-the-art R&D laboratory is fully equipped to support the seamless development and production of advanced membranes. With a precision Coater Machine, we specialize in casting membranes and surface coating sheet substrates for cutting-edge applications, including lithium battery substrates, solar photovoltaic films, and polymer conductive films.",
+      "To ensure practical relevance, we operate a versatile prototype system designed for water purification, resource reclamation, and sustainable energy solutions, enabling real-world performance testing of our membranes.",
+      "Additionally, our lab features an extensive suite of validated test methods and advanced analytical equipment for comprehensive evaluation of membrane properties and performance. This robust setup empowers us to provide strong technical support to customers, bridging innovation with application.",
     ],
     // From membrane to application: how work moves through the lab
     timeline: [
@@ -163,7 +167,7 @@ export const projects: Project[] = [
       "Coupling the two processes is also the basis of the lab’s zero liquid discharge approach, where all treated wastewater is reused in-process instead of being released.",
     ],
     category: "Process", figure: "Membrane sheet for the DD–ED process", image: "/images/membranes/membrane-in-hand.jpg",
-    people: ["Shazia Perveen", "Muzamil Jalil Ahmed", "Syed Ghazanfar Hussain", "Ruba Khawar", "Asma Hashmi"],
+    people: ["Shazia Perveen", "Muzamil Jalil Ahmed", "Ruba Khawar", "Asma Hashmi"],
     outputs: [{ label: "Journal of Environmental Chemical Engineering" }],
   },
   {
@@ -230,20 +234,36 @@ export const downloads = [
   { label: "Product flyer", detail: "Our versatile and innovative membranes · PDF, 2 pages, 0.6 MB", href: "/downloads/mmse-lab-flyer.pdf" },
 ];
 
-export const pi = {
-  name: "Dr. Shazia Perveen",
-  role: "Associate Professor, Department of Chemistry · Lab Lead",
-  bio: "Dr. Shazia Perveen leads the Electrochemistry Lab: Membranes and Materials for Sustainable Environment at NED University. Her group develops smart ion exchange membranes and membrane processes for water purification, resource recovery and sustainable energy, and runs water quality testing, training sessions and research internships with industry partners.",
-  image: "/images/shazia-perveen.jpg" as string | undefined,
-  links: [
-    { label: "Email", href: "mailto:shaziaperveen@neduet.edu.pk" },
-    { label: "Department of Chemistry", href: "https://dcy.neduet.edu.pk" },
-  ],
-};
+// TODO: paste Dr. Shazia Perveen's LinkedIn profile URL here.
+// The LinkedIn link stays hidden on the site until this is filled in.
+export const SHAZIA_LINKEDIN = "";
+
+// People section, in display order. Each one gets the large block.
+export const people: { name: string; badge: string; role: string; bio?: string; image?: string; links: { label: string; href: string }[] }[] = [
+  {
+    name: "Dr. Shazia Perveen",
+    badge: "Lab Lead",
+    role: "Associate Professor, Department of Chemistry · Lab Lead",
+    bio: "Dr. Shazia Perveen leads the Electrochemistry Lab: Membranes and Materials for Sustainable Environment at NED University. Her group develops smart ion exchange membranes and membrane processes for water purification, resource recovery and sustainable energy, and runs water quality testing, training sessions and research internships with industry partners.",
+    image: "/images/shazia-perveen.jpg",
+    links: [
+      { label: "Email", href: "mailto:shaziaperveen@neduet.edu.pk" },
+      { label: "LinkedIn", href: SHAZIA_LINKEDIN },
+      { label: "Department of Chemistry", href: "https://dcy.neduet.edu.pk" },
+    ].filter((l) => l.href),
+  },
+  {
+    name: "Syed Ghazanfar Hussain",
+    badge: "Researcher",
+    role: "Department of Chemistry, NED University",
+    image: "/images/syed-ghazanfar-hussain.jpg",
+    links: [{ label: "Email", href: "mailto:ghazanfar@neduet.edu.pk" }],
+  },
+];
 
 // Co-authors on the lab's publications
 export const collaborators = [
-  "Muzamil Jalil Ahmed", "Syed Ghazanfar Hussain", "Ruba Khawar", "Asma Hashmi", "Taha Bin Siraj", "Maryam Saleem", "Amar-Ul-Haque",
+  "Muzamil Jalil Ahmed", "Ruba Khawar", "Asma Hashmi", "Taha Bin Siraj", "Maryam Saleem", "Amar-Ul-Haque",
 ];
 
 export const partners = [

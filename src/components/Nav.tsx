@@ -22,6 +22,7 @@ export function Nav() {
             {lab.name}
             <small className="block max-w-[26ch] text-[14px] font-normal text-mute xl:hidden 2xl:block">{lab.tagline}</small>
           </span>
+          <span className="hidden size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white sm:grid"><Image src="/images/chemistry-dept-logo.png" alt="NED Department of Chemistry logo" width={44} height={44} className="size-11 scale-[1.04]" /></span>
           <span className="ml-1 hidden h-9 w-px bg-line sm:block" aria-hidden="true" />
           <span className="hidden size-11 shrink-0 place-items-center rounded-full bg-white sm:grid"><Image src="/images/ned-logo.png" alt="NED University logo" width={40} height={40} className="size-10" /></span>
         </Link>

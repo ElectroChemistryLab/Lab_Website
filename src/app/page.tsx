@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { applications, benefits, downloads, collaborators, events, fields, instruments, internship, lab, membranes, partners, pi, publications, specs, testing } from "@/content/site";
+import { applications, benefits, downloads, collaborators, events, fields, instruments, internship, lab, membranes, partners, people, publications, specs, testing } from "@/content/site";
 import { Lattice } from "@/components/Lattice";
 import { Spectrum } from "@/components/Spectrum";
 import { Parallax } from "@/components/Parallax";
@@ -10,7 +10,6 @@ import { Portrait } from "@/components/Portrait";
 import { ContactForm } from "@/components/ContactForm";
 import { Section, Heading } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
-import { LabVideo } from "@/components/LabVideo";
 
 const kindIcon = { Energy: "curve", Water: "drop", Recovery: "ring", Storage: "grid" } as const;
 const card = "rounded-2xl border border-line bg-surface";
@@ -59,13 +58,15 @@ export default function Home() {
             <Heading>{lab.aboutTitle}</Heading>
             <p data-reveal className="max-w-[60ch] text-lg text-mute">{lab.about}</p>
           </div>
-          <figure data-reveal="zoom">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface sm:aspect-[21/9]">
-              <LabVideo src={lab.video.src} poster={lab.video.poster} label={lab.video.caption} />
-            </div>
-            <figcaption className="mt-3 text-base text-mute">{lab.video.caption}</figcaption>
-          </figure>
-          <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          {lab.aboutImage && (
+            <figure data-reveal="zoom" className="mb-16">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface sm:aspect-[21/9]">
+                <Image src={lab.aboutImage.src} alt={lab.aboutImage.alt} fill sizes="(min-width:1240px) 1240px, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-3 text-base text-mute">{lab.aboutImage.caption}</figcaption>
+            </figure>
+          )}
+          <div className="grid gap-12 border-t border-line pt-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
             <div data-reveal>
               <h3 className="text-[clamp(32px,3.6vw,46px)]">{lab.story.title}</h3>
               <div className="mt-5 grid gap-4 text-[20px] text-ink/85">
@@ -251,17 +252,21 @@ export default function Home() {
       <section id="people" className="bg-bg px-4 py-20 sm:px-[5vw] sm:py-28">
         <div className="mx-auto max-w-[1240px]">
           <div className="mb-12"><Heading>People</Heading></div>
-          <div data-reveal className={`mb-12 grid items-start gap-10 p-6 sm:p-10 md:grid-cols-[240px_1fr] ${card}`}>
-            <div className="max-w-[220px]"><Portrait name={pi.name} image={pi.image} big /></div>
-            <div>
-              <span className="inline-block rounded-full bg-stormy px-3 py-1 text-[15px] font-semibold text-head">Lab Lead</span>
-              <h3 className="mt-3 text-[clamp(32px,3.6vw,48px)]">{pi.name}</h3>
-              <p className="mt-1 font-medium">{pi.role}</p>
-              <p className="mt-4 max-w-[64ch] text-mute">{pi.bio}</p>
-              <div className="mt-5 flex flex-wrap gap-5 font-semibold text-head">
-                {pi.links.map((l) => <a key={l.label} href={l.href} className="underline decoration-powder/50 decoration-4 underline-offset-4 hover:decoration-powder">{l.label}</a>)}
+          <div className="mb-12 grid gap-8">
+            {people.map((p) => (
+              <div key={p.name} data-reveal className={`grid items-start gap-10 p-6 sm:p-10 md:grid-cols-[240px_1fr] ${card}`}>
+                <div className="max-w-[220px]"><Portrait name={p.name} image={p.image} big /></div>
+                <div>
+                  <span className="inline-block rounded-full bg-stormy px-3 py-1 text-[15px] font-semibold text-head">{p.badge}</span>
+                  <h3 className="mt-3 text-[clamp(32px,3.6vw,48px)]">{p.name}</h3>
+                  <p className="mt-1 font-medium">{p.role}</p>
+                  {p.bio && <p className="mt-4 max-w-[64ch] text-mute">{p.bio}</p>}
+                  <div className="mt-5 flex flex-wrap gap-5 font-semibold text-head">
+                    {p.links.map((l) => <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="underline decoration-powder/50 decoration-4 underline-offset-4 hover:decoration-powder">{l.label}</a>)}
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
           <h3 className="text-2xl">Research collaborators</h3>
           <p className="mt-1 text-mute">Co-authors on the lab’s publications.</p>
