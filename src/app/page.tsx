@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { applications, benefits, downloads, collaborators, events, fields, instruments, internship, lab, membranes, partners, people, publications, specs, testing } from "@/content/site";
+import { applications, benefits, downloads, events, fields, instruments, internship, lab, membranes, partners, people, publications, specs, testing } from "@/content/site";
 import { Lattice } from "@/components/Lattice";
 import { Spectrum } from "@/components/Spectrum";
 import { Parallax } from "@/components/Parallax";
 import { AreaIcon } from "@/components/AreaIcon";
 import { Projects } from "@/components/Projects";
-import { Portrait } from "@/components/Portrait";
 import { ContactForm } from "@/components/ContactForm";
 import { Section, Heading } from "@/components/Section";
 import { CountUp } from "@/components/CountUp";
@@ -248,33 +247,30 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* People */}
+      {/* Development team */}
       <section id="people" className="bg-bg px-4 py-20 sm:px-[5vw] sm:py-28">
         <div className="mx-auto max-w-[1240px]">
-          <div className="mb-12"><Heading>People</Heading></div>
-          <div className="mb-12 grid gap-8">
-            {people.map((p) => (
-              <div key={p.name} data-reveal className={`grid items-start gap-10 p-6 sm:p-10 md:grid-cols-[240px_1fr] ${card}`}>
-                <div className="max-w-[220px]"><Portrait name={p.name} image={p.image} big /></div>
-                <div>
-                  <span className="inline-block rounded-full bg-stormy px-3 py-1 text-[15px] font-semibold text-head">{p.badge}</span>
-                  <h3 className="mt-3 text-[clamp(32px,3.6vw,48px)]">{p.name}</h3>
-                  <p className="mt-1 font-medium">{p.role}</p>
-                  {p.bio && <p className="mt-4 max-w-[64ch] text-mute">{p.bio}</p>}
-                  <div className="mt-5 flex flex-wrap gap-5 font-semibold text-head">
-                    {p.links.map((l) => <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="underline decoration-powder/50 decoration-4 underline-offset-4 hover:decoration-powder">{l.label}</a>)}
-                  </div>
+          <div className="mb-12"><Heading>Development team</Heading></div>
+          <ul className="grid grid-cols-[repeat(auto-fit,minmax(260px,320px))] justify-center gap-8 sm:justify-start">
+            {people.map((p, i) => (
+              <li key={p.name} data-reveal data-delay={i * 90} className="group flex flex-col items-center rounded-2xl border border-line bg-[linear-gradient(180deg,#163a55,#0c2a36)] p-5 pb-7 text-center shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)] transition hover:-translate-y-1 hover:border-powder/50">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-powder/20 bg-surface">
+                  {p.image
+                    ? <Image src={p.image} alt={p.name} fill sizes="300px" className="object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
+                    : <span className="grid h-full place-items-center text-5xl font-bold text-powder" aria-hidden="true">{p.name.replace(/^(Dr|Prof)\.\s*/, "").split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>}
                 </div>
-              </div>
-            ))}
-          </div>
-          <h3 className="text-2xl">Research collaborators</h3>
-          <p className="mt-1 text-mute">Co-authors on the lab’s publications.</p>
-          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {collaborators.map((n, i) => (
-              <li key={n} data-reveal data-delay={(i % 4) * 80} className={`flex items-center gap-3 p-4 ${card}`}>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-stormy/45 text-base font-bold text-powder" aria-hidden="true">{n.split(/[\s-]+/).map((s) => s[0]).slice(0, 2).join("")}</span>
-                <span className="font-semibold text-head">{n}</span>
+                <h3 className="mt-5 text-[24px] font-bold leading-snug text-head">{p.name}</h3>
+                <p className="mt-1 whitespace-pre-line text-base font-medium tracking-wide text-powder/85">{p.role}</p>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  {p.links.map((l) => (
+                    <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="inline-flex items-center gap-1.5 rounded-full border border-powder/40 px-3.5 py-1 text-[15px] font-semibold text-powder transition hover:border-powder hover:bg-powder/10 hover:text-head">
+                      {l.label === "LinkedIn"
+                        ? <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z" /></svg>
+                        : <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>}
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
               </li>
             ))}
           </ul>

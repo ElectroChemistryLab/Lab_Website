@@ -234,34 +234,38 @@ export const downloads = [
   { label: "Product flyer", detail: "Our versatile and innovative membranes · PDF, 2 pages, 0.6 MB", href: "/downloads/mmse-lab-flyer.pdf" },
 ];
 
-// TODO: paste Dr. Shazia Perveen's LinkedIn profile URL here.
-// The LinkedIn link stays hidden on the site until this is filled in.
-export const SHAZIA_LINKEDIN = "";
+// ▼▼▼ LINKEDIN LINKS: paste each person's full LinkedIn profile URL here ▼▼▼
+// (until then, the LinkedIn buttons open linkedin.com)
+export const SHAZIA_LINKEDIN = "https://www.linkedin.com/";   // TODO: Dr. Shazia Perveen
+export const GHAZANFAR_LINKEDIN = "https://www.linkedin.com/"; // TODO: Syed Ghazanfar Hussain
+// ▲▲▲
 
-// People section, in display order. Each one gets the large block.
+// Development team section, in display order. Each person gets a card.
 export const people: { name: string; badge: string; role: string; bio?: string; image?: string; links: { label: string; href: string }[] }[] = [
   {
     name: "Dr. Shazia Perveen",
     badge: "Lab Lead",
-    role: "Associate Professor, Department of Chemistry · Lab Lead",
+    role: "Associate Professor\nLab Lead",
     bio: "Dr. Shazia Perveen leads the Electrochemistry Lab: Membranes and Materials for Sustainable Environment at NED University. Her group develops smart ion exchange membranes and membrane processes for water purification, resource recovery and sustainable energy, and runs water quality testing, training sessions and research internships with industry partners.",
     image: "/images/shazia-perveen.jpg",
     links: [
       { label: "Email", href: "mailto:shaziaperveen@neduet.edu.pk" },
       { label: "LinkedIn", href: SHAZIA_LINKEDIN },
-      { label: "Department of Chemistry", href: "https://dcy.neduet.edu.pk" },
-    ].filter((l) => l.href),
+    ],
   },
   {
     name: "Syed Ghazanfar Hussain",
     badge: "Researcher",
-    role: "Department of Chemistry, NED University",
+    role: "Department of Chemistry\nNED University",
     image: "/images/syed-ghazanfar-hussain.jpg",
-    links: [{ label: "Email", href: "mailto:ghazanfar@neduet.edu.pk" }],
+    links: [
+      { label: "Email", href: "mailto:ghazanfar@neduet.edu.pk" },
+      { label: "LinkedIn", href: GHAZANFAR_LINKEDIN },
+    ],
   },
 ];
 
-// Co-authors on the lab's publications
+// Co-authors on the lab’s publications (no longer shown on the page)
 export const collaborators = [
   "Muzamil Jalil Ahmed", "Ruba Khawar", "Asma Hashmi", "Taha Bin Siraj", "Maryam Saleem", "Amar-Ul-Haque",
 ];
