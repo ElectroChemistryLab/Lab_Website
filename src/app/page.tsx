@@ -198,7 +198,7 @@ export default function Home() {
       </Section>
 
       {/* Projects */}
-      <Section id="projects" title="Projects" lede="Membranes, processes and studies from the lab. Open one to read more and see its results.">
+      <Section id="projects" title="Projects" lede="Funded research and industry projects led by the lab. Open one to read more and see its results.">
         <Projects />
       </Section>
 

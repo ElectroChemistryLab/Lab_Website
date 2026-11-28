@@ -8,8 +8,8 @@ const filters = ["All", ...Array.from(new Set(projects.map((p) => p.category)))]
 
 export function StatusPill({ status }: { status: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${status === "Membrane" ? "bg-stormy text-head" : "bg-slate/35 text-ink"}`}>
-      {status === "Membrane" && <span className="size-1.5 animate-pulse rounded-full bg-powder" aria-hidden="true" />}
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold ${status === "Research grant" ? "bg-stormy text-head" : "bg-slate/35 text-ink"}`}>
+      {status === "Research grant" && <span className="size-1.5 animate-pulse rounded-full bg-powder" aria-hidden="true" />}
       {status}
     </span>
   );
@@ -44,11 +44,11 @@ export function Projects() {
             <Plate index={p.i} image={p.image} alt={p.figure} />
             <div className="flex flex-1 flex-col p-6">
               <span className="self-start"><StatusPill status={p.category} /></span>
-              <h3 className="mt-4 text-[26px] leading-snug">{p.title}</h3>
-              <p className="mt-2 text-[18px] text-mute">{p.summary}</p>
+              <h3 className="mt-4 text-[24px] leading-snug">{p.title}</h3>
+              <p className="mt-2 line-clamp-4 text-[18px] text-mute">{p.summary}</p>
               <div className="mt-auto pt-5">
                 <div className="flex items-center justify-between gap-3 border-t border-line pt-4 text-base">
-                  <span className="text-mute">{p.outputs?.[0]?.label ?? "MMSE Lab"}</span>
+                  <span className="font-semibold text-head">{[p.funding, p.year].filter(Boolean).join(" · ") || "MMSE Lab"}</span>
                   <span className="font-semibold text-powder transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
                 </div>
               </div>

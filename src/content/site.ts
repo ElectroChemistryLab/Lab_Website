@@ -7,15 +7,16 @@
 
 export type Project = {
   slug: string;
-  title: string;
-  summary: string;
-  body: string[];
-  category: "Membrane" | "Process" | "Prototype" | "Review";
+  title: string;          // shown on the card and as the page heading
+  funding?: string;       // e.g. "PKR 6.3411 Million" or "In-Kind"
+  year?: string;
+  summary: string;        // short text on the card
+  body: string[];         // paragraphs on the project page
+  lists?: { heading: string; items: string[] }[];
+  closing?: string;       // last paragraph on the project page
+  category: "Research grant" | "Industry";
   figure: string;
   image?: string;
-  facts?: [string, string][];
-  people?: string[];
-  outputs?: { label: string; href?: string }[];
 };
 
 export const lab = {
@@ -137,72 +138,73 @@ export const benefits = [
 
 export const projects: Project[] = [
   {
-    slug: "nanocomposite-cation-membrane",
-    title: "Nanocomposite cation exchange membrane",
-    summary: "A smart nanomaterial assisted IEM with 92.5–95.41% permselectivity, 100% bacterial killing efficiency and >90–99% heavy metal removal.",
+    slug: "world-bank-hec-ttsf",
+    title: "WORLD BANK FUNDED HEC - TTSF RESEARCH PROJECT",
+    funding: "PKR 6.3411 Million",
+    category: "Research grant",
+    summary: "Successfully led a World Bank–funded TTSF Project focused on developing cost-effective and sustainable technologies for industrial wastewater treatment and recycling.",
     body: [
-      "Our nanocomposite ion exchange membranes use tailored nanocomposite networks that give high ionic conductivity while keeping their structure in strongly acidic and basic environments, from pH 1 to 13.",
-      "In the lab’s electrodialysis prototype the membrane reaches 84.0–96.4% caustic recovery efficiency and 93.5–98.9% current efficiency at under 1.0 kWh per kg of NaOH. In forward osmosis it removes over 90–99% of arsenic, lead, cadmium, chromium, nickel and copper.",
+      "Successfully led a World Bank–funded TTSF Project focused on developing cost-effective and sustainable technologies for industrial wastewater treatment and recycling.",
+      "The project involved the synthesis of eco-friendly and low-cost Ion Exchange Membranes (IEMs) to expand their applications in electrochemical and industrial separation processes, including Electrodialysis (ED), Diffusion Dialysis (DD), Reverse Electrodialysis (RED), Forward Osmosis (FO), and advanced energy systems such as Fuel Cells and Redox Flow Batteries.",
     ],
-    category: "Membrane", figure: "Nanocomposite ion exchange membrane sheet", image: "/images/membranes/nanocomposite-membrane.jpg",
-    facts: [["Thickness (dry)", "400 µm"], ["Areal resistance", "0.54 Ω·cm²"], ["Conductivity", "2.223 S/cm"], ["Tensile strength", "47.9 MPa"]],
+    lists: [
+      {
+        heading: "Key Achievements",
+        items: [
+          "Developed environmentally friendly IEMs for acid, caustic, and metal recovery",
+          "Achieved 72% acid recovery and 48% metal ion recovery from spent acidic wastewater",
+          "NaOH recovery efficiencies up to 5.3 g/L from caustic effluent",
+          "Achieved Coulombic efficiency of 78.5% with low energy consumption (0.37–0.67 kWh/kg NaOH)",
+          "High ion selectivity with a Separation Factor of 351.4",
+          "Designed and validated a versatile DD–ED prototype using both simulated and real industrial wastewater",
+        ],
+      },
+      {
+        heading: "Impact, Commercialization & Capacity Building",
+        items: [
+          "Technology transferred to an industrial partner",
+          "Non-Exclusive License Agreement signed",
+          "Patent filed at IPO-Pakistan",
+          "Strong alignment with Sustainable Development Goals (SDGs) and circular economy principles",
+          "Students trainings and MS theses research",
+        ],
+      },
+    ],
+    closing: "This innovation offers industries a scalable, low-energy, and economically viable solution for zero liquid discharge and resource recovery, contributing to sustainable production systems in both developing and industrialized nations.",
+    figure: "Membranes mounted in a plate-and-frame module", image: "/images/membranes/module-plates.jpg",
   },
   {
-    slug: "polymer-assisted-anion-membrane",
-    title: "Polymer assisted anion exchange membrane",
-    summary: "A thin, 133 µm anion permselective membrane with an ion exchange capacity of 1.7548 mmol/g, used in diffusion dialysis for acid recovery.",
+    slug: "srsp-shec",
+    title: "SRSP-SHEC Project",
+    funding: "2.50 Million",
+    category: "Research grant",
+    summary: "Project presents an innovative water purification membrane model which has been designed using specific polymers, precise nano-materials and suitable additives, so as to implicate nano-filtration, forward osmosis and reverse osmosis distinctly by efficient and scalable treatment strategies at minimal cost.",
     body: [
-      "This polymer assisted anion exchange membrane combines an ion exchange capacity of 1.7548 mmol/g with good mechanical strength and stability across pH 1–13.",
-      "It is the membrane used in the lab’s plate-and-frame diffusion dialysis module for spent acid regeneration and metal ion recovery.",
+      "Project presents an innovative water purification membrane model which has been designed using specific polymers, precise nano-materials and suitable additives, so as to implicate nano-filtration, forward osmosis and reverse osmosis distinctly by efficient and scalable treatment strategies at minimal cost.",
+      "Our synthesized Membranes were found to have high water flux, low reverse salt diffusion flux and excellent heavy metal removal. Further to that these membranes were found to possess 100% killing efficiency against E. coli and S. aureus.",
+      "The findings of this research project are anticipated to contribute to the advancement of membrane-based technologies for sustainable water treatment by offering a viable pathway towards environmental remediation and resource recovery.",
     ],
-    category: "Membrane", figure: "Polymer assisted anion exchange membrane", image: "/images/membranes/polymer-membrane.jpg",
-    facts: [["Thickness (dry)", "133 µm"], ["Permselectivity", "79.5 ± 0.31 %"], ["Swelling degree", "60.1 %"], ["Young’s modulus", "3.7057 MPa"]],
+    figure: "Nanocomposite water purification membrane", image: "/images/membranes/nanocomposite-membrane.jpg",
   },
   {
-    slug: "caustic-regeneration-dd-ed",
-    title: "Caustic regeneration by coupled DD–ED",
-    summary: "A glycolated sulfonated poly(ethersulfone)/cellulose acetate membrane used in a coupled diffusion dialysis and electrodialysis process.",
-    body: [
-      "Spent caustic from industry is costly to treat and harmful to release. We regenerate it using a versatile glycolated sulfonated poly(ethersulfone)/cellulose acetate membrane in a process that couples diffusion dialysis with electrodialysis.",
-      "Coupling the two processes is also the basis of the lab’s zero liquid discharge approach, where all treated wastewater is reused in-process instead of being released.",
-    ],
-    category: "Process", figure: "Membrane sheet for the DD–ED process", image: "/images/membranes/membrane-in-hand.jpg",
-    people: ["Shazia Perveen", "Muzamil Jalil Ahmed", "Ruba Khawar", "Asma Hashmi"],
-    outputs: [{ label: "Journal of Environmental Chemical Engineering" }],
+    slug: "indigo-multiple-membrane-module",
+    title: "Project with Indigo Textile Pvt. Ltd. (In-Kind)",
+    funding: "In-Kind",
+    year: "2021",
+    category: "Industry",
+    summary: "Project Title: Designing of Multiple Membrane Module to Recover Caustic from Industrial Waste. (2021)",
+    body: ["Project Title: Designing of Multiple Membrane Module to Recover Caustic from Industrial Waste. (2021)"],
+    figure: "Membrane sheet for caustic recovery", image: "/images/membranes/membrane-in-hand.jpg",
   },
   {
-    slug: "plate-and-frame-acid-regeneration",
-    title: "Plate-and-frame module for spent acid regeneration",
-    summary: "A viable, sustainable flat-membrane module for regenerating spent acid and recovering metal ions.",
-    body: [
-      "The flat-membrane plate-and-frame module uses the lab’s anion exchange membranes in diffusion dialysis to regenerate spent acid and recover metal ions from industrial effluent.",
-      "The design is simple to scale and suited to petroleum, petrochemical, metallurgical and mining wastewater.",
-    ],
-    category: "Process", figure: "Membranes mounted in a plate-and-frame module", image: "/images/membranes/module-plates.jpg",
-    people: ["Shazia Perveen", "Syed Ghazanfar Hussain", "Muzamil Jalil Ahmed", "Ruba Khawar", "Taha Bin Siraj", "Maryam Saleem"],
-    outputs: [{ label: "Heliyon" }],
-  },
-  {
-    slug: "versatile-prototype",
-    title: "Versatile prototype for real-world testing",
-    summary: "An in-house prototype for testing membranes in water purification, resource reclamation and sustainable energy generation.",
-    body: [
-      "To make sure results hold outside the lab, we built a versatile prototype system that runs electrodialysis, diffusion dialysis and forward osmosis with our own membranes.",
-      "It is used to measure caustic recovery, current efficiency and heavy metal removal under realistic operating conditions.",
-    ],
-    category: "Prototype", figure: "The MMSE prototype system", image: "/images/membranes/prototype.jpg",
-  },
-  {
-    slug: "drinking-water-quality-review",
-    title: "Drinking water quality in Pakistan: a review",
-    summary: "A review of drinking water quality monitoring, assessment and management, and the problem our membranes are built to solve.",
-    body: [
-      "Our review highlights the pressing issues of drinking water quality monitoring, assessment and management. Rapid urbanisation, industrial discharges and climate change continue to threaten safe water access, with serious risks to public health.",
-      "In response, the lab developed membrane technologies for efficient water purification, wastewater reclamation and industrial effluent treatment, offering scalable and cost-effective solutions for developing and industrialised nations.",
-    ],
-    category: "Review", figure: "Water purification", image: "/images/projects/water.jpg",
-    people: ["Shazia Perveen", "Amar-Ul-Haque"],
-    outputs: [{ label: "Heliyon (review article)" }],
+    slug: "indigo-mercerization-caustic-recovery",
+    title: "Project with Indigo Textile Pvt. Ltd. (In-Kind)",
+    funding: "In-Kind",
+    year: "2020",
+    category: "Industry",
+    summary: "Project Title: Caustic recovery from Mercerization Waste by Ion Exchange Membranes. (2020)",
+    body: ["Project Title: Caustic recovery from Mercerization Waste by Ion Exchange Membranes. (2020)"],
+    figure: "Ion exchange membrane sheets", image: "/images/membranes/membrane-sheets.jpg",
   },
 ];
 
@@ -236,7 +238,7 @@ export const downloads = [
 
 // ▼▼▼ LINKEDIN LINKS: paste each person's full LinkedIn profile URL here ▼▼▼
 // (until then, the LinkedIn buttons open linkedin.com)
-export const SHAZIA_LINKEDIN = "https://www.linkedin.com/";   // TODO: Dr. Shazia Perveen
+export const SHAZIA_LINKEDIN = "https://www.linkedin.com/in/shazia-perveen/";
 export const GHAZANFAR_LINKEDIN = "https://www.linkedin.com/"; // TODO: Syed Ghazanfar Hussain
 // ▲▲▲
 
