@@ -48,7 +48,7 @@
 }
 
 /* Overall page scale. 1 = normal size, 0.88 = everything at 88% (like browser zoom). */
-:root { --zoom: 0.88; }
+:root { --zoom: 0.8; }
 html { zoom: var(--zoom); scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { background: var(--bg); color: var(--ink); overflow-x: clip; }
 h1, h2, h3 { color: var(--head); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
