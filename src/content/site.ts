@@ -56,7 +56,7 @@ export const lab = {
   },
   contact: {
     person: "Dr. Shazia Perveen",
-    role: "Associate Professor, Lab In-Charge",
+    role: "Associate Professor, Lab Lead",
     email: "shaziaperveen@neduet.edu.pk",
     phone: "(021) 99261261-8 Ext: 2698 / 2207",
     mobile: "+92-334-3153430",
@@ -224,11 +224,17 @@ export const instruments = [
   { name: "Four-probe resistivity setup", model: "Collinear DC, 5 µm tungsten probes", use: "Areal resistance and conductivity of membranes" },
 ];
 
+// Downloadable PDFs (files live in public/downloads)
+export const downloads = [
+  { label: "Lab brochure", detail: "Membranes, properties, applications · PDF, 12 pages, 2.7 MB", href: "/downloads/mmse-lab-brochure.pdf" },
+  { label: "Product flyer", detail: "Our versatile and innovative membranes · PDF, 2 pages, 0.6 MB", href: "/downloads/mmse-lab-flyer.pdf" },
+];
+
 export const pi = {
   name: "Dr. Shazia Perveen",
-  role: "Associate Professor, Department of Chemistry · Lab In-Charge",
+  role: "Associate Professor, Department of Chemistry · Lab Lead",
   bio: "Dr. Shazia Perveen leads the Electrochemistry Lab: Membranes and Materials for Sustainable Environment at NED University. Her group develops smart ion exchange membranes and membrane processes for water purification, resource recovery and sustainable energy, and runs water quality testing, training sessions and research internships with industry partners.",
-  image: undefined as string | undefined,
+  image: "/images/shazia-perveen.jpg" as string | undefined,
   links: [
     { label: "Email", href: "mailto:shaziaperveen@neduet.edu.pk" },
     { label: "Department of Chemistry", href: "https://dcy.neduet.edu.pk" },

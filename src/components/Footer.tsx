@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { lab, nav } from "@/content/site";
+import { downloads, lab, nav } from "@/content/site";
 
 export function Footer() {
   return (
@@ -29,6 +29,8 @@ export function Footer() {
           <a href={`mailto:${lab.contact.email}`} className="mt-3 block py-1 text-mute hover:text-powder">{lab.contact.email}</a>
           <p className="text-mute">Tel: {lab.contact.phone}</p>
           <p className="text-mute">Mobile: {lab.contact.mobile}</p>
+          <h2 className="mb-2 mt-6 text-xl">Downloads</h2>
+          {downloads.map((d) => <a key={d.href} href={d.href} download className="block py-1 text-mute hover:text-powder">{d.label} (PDF) ↓</a>)}
         </div>
         <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-sm text-mute sm:col-span-2 lg:col-span-3">
           <span>© {new Date().getFullYear()} Electrochemistry Lab (MMSE), NEDUET. All rights reserved.</span>

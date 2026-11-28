@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { applications, benefits, collaborators, events, fields, instruments, internship, lab, membranes, partners, pi, publications, specs, testing } from "@/content/site";
+import { applications, benefits, downloads, collaborators, events, fields, instruments, internship, lab, membranes, partners, pi, publications, specs, testing } from "@/content/site";
 import { Lattice } from "@/components/Lattice";
 import { Spectrum } from "@/components/Spectrum";
 import { Parallax } from "@/components/Parallax";
@@ -135,6 +135,19 @@ export default function Home() {
             </table>
           </div>
           <p className="mt-3 max-w-[90ch] text-base text-mute">{specs.note}</p>
+          <div data-reveal className="mt-12 grid gap-5 sm:grid-cols-2">
+            {downloads.map((d) => (
+              <a key={d.href} href={d.href} download className={`group flex items-center gap-5 p-6 transition hover:-translate-y-1 hover:border-powder/60 ${card}`}>
+                <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-xl bg-stormy text-head transition group-hover:bg-baltic">
+                  <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+                </span>
+                <span>
+                  <span className="block text-[22px] font-bold text-head">Download {d.label.toLowerCase()}</span>
+                  <span className="block text-base text-mute">{d.detail}</span>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -241,7 +254,7 @@ export default function Home() {
           <div data-reveal className={`mb-12 grid items-start gap-10 p-6 sm:p-10 md:grid-cols-[240px_1fr] ${card}`}>
             <div className="max-w-[220px]"><Portrait name={pi.name} image={pi.image} big /></div>
             <div>
-              <span className="inline-block rounded-full bg-stormy px-3 py-1 text-[15px] font-semibold text-head">Lab In-Charge</span>
+              <span className="inline-block rounded-full bg-stormy px-3 py-1 text-[15px] font-semibold text-head">Lab Lead</span>
               <h3 className="mt-3 text-[clamp(32px,3.6vw,48px)]">{pi.name}</h3>
               <p className="mt-1 font-medium">{pi.role}</p>
               <p className="mt-4 max-w-[64ch] text-mute">{pi.bio}</p>
@@ -338,7 +351,7 @@ export default function Home() {
             <Heading>Contact</Heading>
             <p data-reveal className="mt-6 max-w-[52ch] text-lg text-mute">{lab.contact.note}</p>
             <dl data-reveal className="mt-8 grid gap-5">
-              <div><dt className="text-base font-semibold text-powder/80">In-Charge</dt><dd className="font-medium">{lab.contact.person}, {lab.contact.role}</dd></div>
+              <div><dt className="text-base font-semibold text-powder/80">Lab Lead</dt><dd className="font-medium">{lab.contact.person}, {lab.contact.role}</dd></div>
               <div><dt className="text-base font-semibold text-powder/80">Email</dt><dd><a className="font-medium hover:text-powder" href={`mailto:${lab.contact.email}`}>{lab.contact.email}</a></dd></div>
               <div><dt className="text-base font-semibold text-powder/80">Telephone</dt><dd className="font-medium">{lab.contact.phone}</dd></div>
               <div><dt className="text-base font-semibold text-powder/80">Mobile</dt><dd className="whitespace-nowrap font-medium">{lab.contact.mobile}</dd></div>
